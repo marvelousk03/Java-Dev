@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    # JDBC URL pointing to the PostgreSQL container (Docker service name)
+    url: jdbc:postgresql://taskmanager-db:5432/taskdb
+
+    # Database credentials
+    username: postgres
+    password: marve1603
+
+  jpa:
+    hibernate:
+      # Automatically updates database schema based on entities
+      ddl-auto: update
+
+    # Logs SQL queries to the console (useful for debugging)
+    show-sql: true
+
+    # Specifies PostgreSQL dialect for Hibernate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+springdoc:
+  swagger-ui:
+    # Custom path for Swagger UI
+    path: /swagger-ui.html

@@ -1,0 +1,28 @@
+version: '3.8'  # Docker Compose file format version
+
+services:
+
+  # PostgreSQL database service
+  postgres:
+    image: postgres:16               # Use official PostgreSQL 16 image
+    container_name: taskmanager-db   # Name of the database container
+
+    environment:
+      POSTGRES_DB: taskdb            # Database name to create on startup
+      POSTGRES_USER: postgres        # Database username
+      POSTGRES_PASSWORD: marve1603   # Database password
+
+    ports:
+      - "5432:5432"                  # Expose PostgreSQL to host machine
+      # host:container
+
+  # Spring Boot application service
+  app:
+    build: .                         # Build image using Dockerfile in this directory
+    container_name: taskmanager-app  # Name of the application container
+
+    ports:
+      - "8080:8080"                  # Expose Spring Boot app to host
+
+    depends_on:
+      - postgres                     # Ensure database starts before app
